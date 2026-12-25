@@ -7,7 +7,7 @@
 | cookbook, 26 chapters, beginner to PhD | this folder | written; 23 chapters with self-checking C++ demos |
 | C++ demos | `code/` (CMake, header-only helpers in `code/include/mc/`) | 23/23 pass in Release and under ASan + UBSan |
 | figures | `figures/` from `code/plot_figures.py` (CSV written by the demos) | 4 figures |
-| environment | `~/.venv-roboplan` (Python 3.12, `pip install roboplan` 0.9, Pinocchio 4.1): supplies the C++ libraries | used by `run_all.sh` |
+| environment | a venv with `pip install roboplan` (0.9, Pinocchio 4.1): supplies the C++ libraries | used by `run_all.sh` |
 
 ## Key results
 
@@ -37,7 +37,7 @@ stops.
 2. **Edge-check defaults**: propose a finer default or a clearance-based (conservative advancement) edge check for
    roboplan; measure the time cost.
 3. **OInK** (QP IK with barriers) and the Cartesian planner are described but not demonstrated.
-4. **Legged MPC/WBC**: only the force QP is implemented; a convex MPC on the ANYmal model would connect chapter 21 to
-   the project's real2sim data.
+4. **Legged MPC/WBC**: only the force QP is implemented; a convex MPC on the ANYmal model is the next step for
+   chapter 21.
 5. **Footstep planning on terrain** (chapter 20): none yet.
 6. Figures for chapters 11 (trees), 18 (DWA runs) and 21 (feasible accelerations) would help beginners.

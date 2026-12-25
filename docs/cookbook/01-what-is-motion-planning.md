@@ -22,7 +22,7 @@ its body can do**, and **in a form its controllers can execute**. Each clause is
        -> local planner / trajectory optimiser (DWA, MPC, TOPP)            10-100 Hz
          -> tracking controller (PD, computed torque, WBC QP)              0.4-1 kHz
            -> joint controller in the drive (PD / impedance)               1-10 kHz
-             -> current loop (FOC)                                         10-40 kHz   (motor cookbook)
+             -> current loop (FOC)                                         10-40 kHz
 ```
 
 The higher a layer, the bigger its view and the cruder its model. Planning failures are often a mismatch between layers:
@@ -51,7 +51,7 @@ U-shaped obstacle (chapter 18), a footstep plan whose ZMP leaves the foot (chapt
 - **Math**: rigid-body geometry (chapters 2, 6), linear algebra and optimisation (7, 8, 12, 21), probability (11, 24),
   dynamics and control (15, 16, 20).
 - **Mechanics**: links, joints, gears, reflected inertia, compliance, contact and friction (4, 15, 19, 21).
-- **Electronics**: encoders, buses, loop rates and latency, current and torque limits (4; the motor cookbook in depth).
+- **Electronics**: encoders, buses, loop rates and latency, current and torque limits (4).
 - **Programming**: URDF, Pinocchio, Coal, roboplan, ROS 2; C++ with tests and sanitizers (5, `code/`).
 
 ## How to read this book
@@ -64,6 +64,5 @@ the chapter's numbers and checks its own claims. Advanced readers: the PhD-level
 
 | idea | project code | result |
 |---|---|---|
-| arm planning stack (RRT, IK, TOPP-RA) | [roboplan](https://github.com/waxz/roboplan) (fork of open-planning/roboplan), used by `code/src/roboplan/` | used in chapters 5–15, 24 |
-| mobile and multi-robot planning | ir-sim `usage/28_mapf_eval/` and its planning cookbook | separate book; chapters 10, 18 link to it |
-| legged robots | `real2sim/` (ANYmal D GrandTour), `pace_repro/`, `go2_rl/` | ANYmal model used in 19, 21; learning in 22 |
+| arm planning stack (RRT, IK, TOPP-RA) | roboplan, used by `code/src/roboplan/` | used in chapters 5–15, 24 |
+| mobile and legged robots | own demos in `code/` (roboplan has no mobile or legged planners) | chapters 17–23 |

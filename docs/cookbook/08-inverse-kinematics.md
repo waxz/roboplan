@@ -71,4 +71,3 @@ $$\min_{\Delta q}\ \sum_k w_k \|J_k\Delta q - \alpha_k e_k\|^2 + \mu\|\Delta q\|
 |---|---|---|
 | DLS + restarts | roboplan `SimpleIk` | 100 % on 100 UR5 goals with 50 restarts |
 | QP IK with barriers | roboplan `Oink` | not demonstrated here yet |
-| leg IK | `real2sim/kinematics.py` | used for ANYmal replay |

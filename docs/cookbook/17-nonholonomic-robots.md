@@ -44,13 +44,12 @@ used: LSL 531, RSR 537, LSR 299, RSL 345, RLR 135, LRL 153. Two consequences:
 
 Traction, not torque, limits acceleration on many floors ($a \le \mu g$, less for driven wheels carrying part of the
 weight); casters create disturbances; odometry from wheel encoders drifts with slip and wheel-radius error (1–5 % of
-distance); IMUs give heading rate; lidar and cameras correct the drift (the SLAM cookbook). Battery voltage sets top
+distance); IMUs give heading rate; lidar and cameras correct the drift (SLAM). Battery voltage sets top
 speed. A planner should assume tracking errors of centimetres and replan.
 
 ## Mirror
 
 | idea | project code | result |
 |---|---|---|
-| diff-drive and Ackermann models | ir-sim robot kinematics | that book's chapter 2 |
-| nonholonomic planning | ir-sim planning cookbook chapter 7 | separate demos |
+| mobile bases in roboplan | `Scene` supports planar joints (SE(2) metric in `roboplan_rrt`) | no nonholonomic steering yet |
 | Dubins paths | `ch17_nonholonomic.cpp` | exact to 4e-12 |

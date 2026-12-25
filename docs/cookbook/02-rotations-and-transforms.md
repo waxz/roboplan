@@ -58,4 +58,4 @@ Solà et al., "A micro Lie theory", is the shortest complete reference.
 | idea | project code | result |
 |---|---|---|
 | rpy convention $R_z R_y R_x$ | roboplan `PoseConstraint`, Pinocchio `rpy` | checked equal in the demo |
-| quaternion order | Eigen `(x,y,z,w)` storage vs `(w,x,y,z)` constructor; MuJoCo `(w,x,y,z)`; Isaac `(w,x,y,z)` | the PACE/real2sim work met this (motor cookbook ch. 21) |
+| quaternion order | Eigen `(x,y,z,w)` storage vs `(w,x,y,z)` constructor; MuJoCo `(w,x,y,z)`; Isaac `(w,x,y,z)` | a classic source of silent bugs between tools |

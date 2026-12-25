@@ -4,18 +4,16 @@ How robots plan their motion (arms, mobile bases and legged robots), with the ma
 programming behind it, from "what is configuration space?" to contact-implicit optimisation and learned locomotion.
 26 chapters, beginner to PhD level. Code in C++.
 
-> Written in [waxz/robot_world](https://github.com/waxz/robot_world) (`motion-cookbook/`) and copied here (`docs/cookbook/`,
-> published at [waxz.github.io/roboplan/cookbook/](https://waxz.github.io/roboplan/cookbook/)). Project
-> paths in the text (`real2sim/`, `pace_repro/`, `go2_rl/`, `../motor-cookbook/`, `slam-dev/`, `ir-sim/`) refer to that
-> repository. The demos link roboplan from its PyPI wheel (`pip install roboplan`), not from this source tree.
+> Published at [waxz.github.io/roboplan/cookbook/](https://waxz.github.io/roboplan/cookbook/). The demos link roboplan
+> from its PyPI wheel (`pip install roboplan`), not from this source tree.
 
 **How it differs from a textbook**
 - **Everything runs.** Every number quoted from the book's own code is printed by a C++ program in [`code/`](code/README.md),
   and each program checks its own claims. `./code/run_all.sh` builds and runs all 23 demos;
   `./code/run_all.sh --sanitize` runs them under AddressSanitizer + UndefinedBehaviorSanitizer.
 - **Real libraries, real robots.** Arm chapters use [roboplan](https://github.com/waxz/roboplan) (C++ RRT family,
-  IK, TOPP-RA, on Pinocchio and Coal) with its UR5 model; legged chapters use this project's ANYmal D GrandTour model
-  (64.49 kg); mobile chapters link to the ir-sim planning cookbook for grids and multi-robot planning.
+  IK, TOPP-RA, on Pinocchio and Coal) with its UR5 model; legged chapters use an ANYmal D model (the GrandTour
+  configuration with its sensor payload, 64.49 kg).
 - **A benchmark report.** [benchmark/REPORT.md](benchmark/REPORT.md): edge-check resolution vs thin obstacles
   (5–6 % of paths collide at roboplan's default step; 1–2 cm padding fixes it at no cost), planning-time tails with
   failures counted, and acceleration spikes in TOPP-RA output.
@@ -23,19 +21,17 @@ programming behind it, from "what is configuration space?" to contact-implicit o
   in widely used defaults (thin obstacles tunnelled at a 0.05 rad check step, obstacle pairs that block every
   configuration, IK trapped by ±π limits).
 
-## The book and the project mirror each other
+## The book and the code mirror each other
 
 ```
-        theory, guidance                          experiments, project code
-   motion-cookbook/ ───────────────►  roboplan (fork), real2sim/ (ANYmal), go2_rl/, ir-sim planning
+        theory, guidance                          experiments, code
+   docs/cookbook/  ───────────────►  roboplan packages, docs/cookbook/code/ demos and benchmarks
         ▲                                                  │
         └────────── results correct the text ◄─────────────┘
 ```
 
-Chapters end with a **Mirror** table. Rules: [MIRROR.md](MIRROR.md). State and open questions: [PROGRESS.md](PROGRESS.md).
-Papers: [READING.md](READING.md). Related books in this repository: the motor cookbook (`../motor-cookbook/`: actuators),
-the SLAM cookbook (`slam-dev/docs/cookbook/`: where the robot is), the planning cookbook
-(`ir-sim/usage/28_mapf_eval/docs/cookbook/`: grids, multi-robot).
+Chapters end with a **Mirror** table naming the roboplan code behind each idea. Rules: [MIRROR.md](MIRROR.md). State and
+open questions: [PROGRESS.md](PROGRESS.md). Papers: [READING.md](READING.md).
 
 ## Chapters
 
@@ -81,7 +77,7 @@ the SLAM cookbook (`slam-dev/docs/cookbook/`: where the robot is), the planning 
 |---|---|
 | beginner (first robotics course) | 1–8, 10, 11, 14, 17, 18 |
 | arm engineer | 5–9, 11–16, 24 |
-| mobile robot engineer | 3, 9, 10, 17, 18, 24, then the planning cookbook |
+| mobile robot engineer | 3, 9, 10, 17, 18, 24 |
 | legged robot engineer | 4, 7, 15, 16, 19–22 |
 | PhD student | the *(advanced)* sections, 12, 13, 20–22, 25, 26, READING.md |
 

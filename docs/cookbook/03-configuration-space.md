@@ -57,4 +57,3 @@ policies (chapter 22).
 | idea | project code | result |
 |---|---|---|
 | $\mathbb{R}$ / $SO(2)$ product metric | roboplan `roboplan_rrt` k-d tree (nanoflann) | used; $SO(3)$ unsupported |
-| C-space of a mobile base on a grid | ir-sim planning cookbook (grid, inflation) | see that book |

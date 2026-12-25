@@ -1,7 +1,6 @@
 # 18. The mobile robot planning stack
 
-*Level: intermediate. Needs: chapters 10, 17. Code: [`src/plain/ch18_mobile_local.cpp`](code/src/plain/ch18_mobile_local.cpp).
-Multi-robot planning, MAPF, task allocation: the ir-sim planning cookbook.*
+*Level: intermediate. Needs: chapters 10, 17. Code: [`src/plain/ch18_mobile_local.cpp`](code/src/plain/ch18_mobile_local.cpp).*
 
 ## Layers
 
@@ -57,19 +56,16 @@ DWA is only as good as its score, and the first two versions of this demo failed
 - **MPC / MPPI**: sampling-based MPC with thousands of rollouts on a GPU (Nav2's MPPI controller); costs as in DWA but
   over a longer horizon with smoothing.
 - **Velocity obstacles, ORCA**: reciprocal avoidance among moving agents; **social force** models for crowds; **control
-  barrier functions** as a safety filter (ir-sim has examples of each).
+  barrier functions** as a safety filter.
 
 ## (Advanced) Planning among people and uncertainty
 
 Moving obstacles need prediction (constant velocity, learned trajectory forecasting) and planning in space-time;
 uncertainty in localisation needs belief-space planning or conservative inflation. Socially aware navigation (passing
-sides, comfort distances) and multi-robot coordination are open fields; the planning cookbook measures multi-robot
-methods.
+sides, comfort distances) and multi-robot coordination are open fields.
 
 ## Mirror
 
 | idea | project code | result |
 |---|---|---|
-| global + local planning | ir-sim `usage/20_path_planning`, `19_orca_world`, `21_cbf_world`, `23_sfm_world` | examples |
-| multi-robot | ir-sim `usage/28_mapf_eval` (LaCAM, PIBT, CBS) and its cookbook | measured there |
 | DWA failure modes | `ch18_mobile_local.cpp` | 10/20 alone, 20/20 with a global path |

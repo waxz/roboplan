@@ -58,4 +58,4 @@ singularities (roboplan's Cartesian planner reports where IK fails), slow down n
 | idea | project code | result |
 |---|---|---|
 | frame Jacobians | roboplan `Scene::computeFrameJacobian` (Pinocchio) | used by `SimpleIk`, `Oink`, constraint projection |
-| foot Jacobians, $\tau = -J^\top f$ | chapter 19 demo; `real2sim/force_analysis.py` | standing torques of ANYmal |
+| foot Jacobians, $\tau = -J^\top f$ | chapter 19 demo (Pinocchio) | standing torques of ANYmal |

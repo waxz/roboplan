@@ -51,7 +51,7 @@ dynamic time scaling: slow a trajectory down just enough to bring torques within
 
 The URDF's effort limit stands for a chain: current limit × torque constant × gear ratio × gear efficiency, reduced at
 speed by the voltage limit (back-EMF), and over time by heating (continuous vs peak torque). A trajectory planned at the
-peak limit may be feasible for a few seconds only. The motor cookbook (chapters 9, 12, 15) shows how to compute these.
+peak limit may be feasible for a few seconds only.
 
 ## (Advanced) Kinodynamic planning and identification
 
@@ -66,5 +66,5 @@ peak limit may be feasible for a few seconds only. The motor cookbook (chapters 
 | idea | project code | result |
 |---|---|---|
 | RNEA along trajectories | `ch15_dynamics.cpp` (Pinocchio) | 5 kg payload exceeds the shoulder limit |
-| torque/actuator models | `../motor-cookbook/`, `real2sim/actuator.py` | in use for ANYmal |
-| identification | `pace_repro/`, `real2sim/ident.py` (actuators) | link inertial parameters not identified yet |
+| effort limits | URDF `effortLimit` via Pinocchio; roboplan TOPP-RA uses kinematic limits only | torque-limited timing not in roboplan yet |
+| identification | none yet | – |

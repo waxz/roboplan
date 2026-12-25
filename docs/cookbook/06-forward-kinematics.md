@@ -50,4 +50,4 @@ accuracy (drilling, insertion) needs calibration or feedback from vision or forc
 |---|---|---|
 | tree FK | Pinocchio in roboplan's `Scene::forwardKinematics` | equal to Pinocchio (chapter 5 demo) |
 | PoE | `ch06_fk.cpp` | equal to 7e-16 |
-| legged FK (feet) | `real2sim/kinematics.py`, chapter 19 demo | ANYmal feet at ±0.516, ±0.318 m in the standing pose |
+| legged FK (feet) | chapter 19 demo (Pinocchio) | ANYmal feet at ±0.516, ±0.318 m in the standing pose |

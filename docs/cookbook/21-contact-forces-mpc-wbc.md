@@ -67,5 +67,5 @@ rates, and their combination with learned policies.
 | idea | project code | result |
 |---|---|---|
 | force QP with friction cones | `ch21_contact_qp.cpp` (qpOASES, ANYmal model) | friction/tip-over limits reproduced exactly |
-| measured contact forces | `real2sim/force_analysis.py`, `real2sim/balance.py` | GrandTour logs |
-| MPC / WBC on ANYmal | none yet (the project's controllers are learned policies) | – |
+| whole-body QP | roboplan `Oink` solves the kinematic (velocity-level) version | dynamic WBC not in roboplan |
+| MPC / WBC on ANYmal | none yet | – |

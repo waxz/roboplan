@@ -3,9 +3,8 @@
 *Level: all. Needs: chapter 11. Code: [`src/roboplan/ch24_benchmark.cpp`](code/src/roboplan/ch24_benchmark.cpp).*
 
 Planner papers and pull requests live on benchmarks, and planning times are a statistically awkward quantity: skewed,
-heavy-tailed, seed- and machine-dependent, and censored by timeouts. This project's guidelines for real-to-sim
-(`docs/real_to_sim_guidelines.md`) apply here too: same conditions for every method, held-out data, rates of failure and
-not only medians.
+heavy-tailed, seed- and machine-dependent, and censored by timeouts. The rules are those of any fair evaluation: same conditions for every method,
+held-out data, rates of failure and not only medians.
 
 ## Planning times are heavy-tailed
 
@@ -41,12 +40,12 @@ runs gave 9.8–11.0, so the claim sat on its own noise and failed one run in th
 9. **Hardware**: GPU/SIMD planners change what "fast" means; report hardware.
 
 Standard suites: OMPL's benchmark tools and Planner Arena, MotionBenchMaker, the MoveIt benchmark suite; for mobile and
-multi-robot planning, MovingAI maps (used by the ir-sim planning cookbook).
+multi-robot planning, MovingAI maps.
 
 ## Mirror
 
 | idea | project code | result |
 |---|---|---|
 | tail statistics, rank flips | `ch24_benchmark.cpp` | p99 ≈ 10× median; 10-query rankings flip 32–57 % |
-| evaluation guidelines | `docs/real_to_sim_guidelines.md` (fall rates, not only medians) | apply unchanged |
+| full benchmark | [benchmark/REPORT.md](benchmark/REPORT.md) | 500 queries × 3 seeds, failures counted |
 | planner benchmarks | roboplan `benchmarks/` (pytest-benchmark) | not run here |

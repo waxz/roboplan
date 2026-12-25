@@ -1,7 +1,6 @@
 # 4. The hardware a planner must know: mechanics and electronics
 
-*Level: beginner +. Needs: chapter 1. Code: [`src/plain/ch04_hardware.cpp`](code/src/plain/ch04_hardware.cpp).
-The motor cookbook (`../motor-cookbook/`) covers actuators in depth.*
+*Level: beginner +. Needs: chapter 1. Code: [`src/plain/ch04_hardware.cpp`](code/src/plain/ch04_hardware.cpp).*
 
 A planner sees a robot through a model: limits, masses, a control interface. Each number in that model comes from a
 piece of hardware with its own behaviour. This chapter is the minimum a planning engineer must know about it.
@@ -34,7 +33,7 @@ trajectory may be feasible once and not ten times in a row).
 ## Electronics
 
 **Sensors.** Joint encoders (incremental or absolute, 12–20 bit), motor-side vs joint-side; IMUs (orientation for
-floating bases); force-torque sensors (wrists, some feet); cameras and lidar for the world (the SLAM cookbook). The
+floating bases); force-torque sensors (wrists, some feet); cameras and lidar for the world (via SLAM). The
 planner's world model is only as good as these.
 
 **Encoder resolution and velocity.** Velocity is usually a finite difference of encoder counts. Its noise is about
@@ -62,7 +61,7 @@ drains and the motors heat up. Peak power of a legged robot during a jump can ex
 | velocity limits | motor speed / N, voltage | drop with battery voltage |
 | acceleration / jerk limits | torque / inertia, comfort, vibration | usually guessed; config files (roboplan `ur5_config.yaml`: 5 rad/s²) |
 | torque limits | current limit × $K_t$ × N × efficiency | thermal: peak vs continuous |
-| masses, inertias | CAD | cables, payloads, batteries (the project's ANYmal: 64.49 kg with Boxi; always print the compiled model's mass) |
+| masses, inertias | CAD | cables, payloads, batteries (ANYmal D with a sensor payload: 64.49 kg; always print the compiled model's mass) |
 | collision geometry | CAD, simplified | too fine is slow, too coarse is wrong (chapter 9) |
 | control interface | drive firmware | position, velocity, torque or impedance mode; rate; delay |
 
@@ -70,5 +69,5 @@ drains and the motors heat up. Peak power of a legged robot during a jump can ex
 
 | idea | project code | result |
 |---|---|---|
-| actuators, delays, friction | `../motor-cookbook/` chapters 10–14, 19–24; `real2sim/actuator.py`, `real2sim/sea.py` | measured on Tytan, U8 and ANYdrive data there |
-| mass check of compiled models | CLAUDE.md rule; chapters 5, 19 print it | UR5 + gripper 20.99 kg, ANYmal 64.49 kg |
+| joint limits from config | roboplan `Scene::importJointLimitsFromConfig` (`ur5_config.yaml`) | velocity 3.15–3.2 rad/s, acceleration 5 rad/s² |
+| mass check of compiled models | chapters 5, 19 print it | UR5 + gripper 20.99 kg, ANYmal 64.49 kg |

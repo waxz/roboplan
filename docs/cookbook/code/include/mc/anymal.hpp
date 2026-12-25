@@ -1,5 +1,6 @@
-// ANYmal D + Boxi (GrandTour), the project's legged robot (CLAUDE.md): Pinocchio model with a free-flyer base.
-// The URDF path comes from ANYMAL_URDF or the default PolicyIK location; the demo is skipped if it is missing.
+// ANYmal D (the book's numbers: GrandTour configuration with the Boxi sensor payload, 64.49 kg): Pinocchio model with a
+// free-flyer base. Point ANYMAL_URDF at an ANYmal D URDF; the demos are skipped if it is not set. With another ANYmal
+// model (e.g. without the payload) the printed numbers differ from the book's.
 #pragma once
 
 #include <mc/common.hpp>
@@ -15,19 +16,18 @@ namespace mc {
 
 inline std::string anymal_urdf() {
   const char* e = std::getenv("ANYMAL_URDF");
-  return e ? e
-           : "/mnt/disk-1/dev/PolicyIK/.claude/worktrees/affectionate-ramanujan-591ba8/dataset/identification/grandtour/"
-             "anymal_d_grandtour.urdf";
+  return e ? e : "";
 }
 inline const std::vector<std::string> kFeet = {"LF_FOOT", "LH_FOOT", "RF_FOOT", "RH_FOOT"};
 
 inline pinocchio::Model anymal_model() {
-  if (!std::filesystem::exists(anymal_urdf())) skip("ANYmal URDF not found (set ANYMAL_URDF): " + anymal_urdf());
+  if (anymal_urdf().empty() || !std::filesystem::exists(anymal_urdf()))
+    skip("set ANYMAL_URDF to an ANYmal D URDF (current: '" + anymal_urdf() + "')");
   pinocchio::Model m;
   pinocchio::urdf::buildModel(anymal_urdf(), pinocchio::JointModelFreeFlyer(), m);
   double mass = 0;
   for (auto& I : m.inertias) mass += I.mass();
-  std::printf("  compiled ANYmal D GrandTour model: total mass %.2f kg, nq=%d, nv=%d\n", mass, m.nq, m.nv);
+  std::printf("  compiled ANYmal D model: total mass %.2f kg, nq=%d, nv=%d\n", mass, m.nq, m.nv);
   return m;
 }
 

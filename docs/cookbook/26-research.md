@@ -18,7 +18,7 @@
 ## Mobile robots
 
 - Socially aware navigation, prediction-coupled planning in crowds; long-horizon planning in large, changing maps;
-  multi-robot coordination at warehouse scale (MAPF with kinodynamics and uncertainty; the planning cookbook).
+  multi-robot coordination at warehouse scale (MAPF with kinodynamics and uncertainty).
 
 ## Legged robots
 
@@ -26,8 +26,8 @@
 - **Perceptive and contact-rich locomotion**: stepping stones, climbing, loco-manipulation (legs as arms), multi-contact
   humanoids.
 - **Model-based vs learned**: MPC with learned models, policies that imitate MPC, and when each wins; sim-to-real
-  through identification (this project's PACE reproduction and GrandTour real-to-sim) vs randomisation.
-- **Energy and actuators**: planning that accounts for heat, battery and actuator limits (motor cookbook).
+  through identification vs randomisation.
+- **Energy and actuators**: planning that accounts for heat, battery and actuator limits (actuator models).
 
 ## Cross-cutting
 
@@ -37,5 +37,5 @@
 
 ## How to start a research project here
 
-Follow the project's research workflow: audit what exists, survey the literature, write the plan, build a proof of
+A workflow that works: audit what exists, survey the literature, write the plan, build a proof of
 concept that measures the key claim, then write production code; and feed results back into the chapter (MIRROR.md).

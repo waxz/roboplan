@@ -40,7 +40,8 @@ int main() {
   pinocchio::Data data(model);
   double mass = 0;
   for (auto& I : model.inertias) mass += I.mass();
-  check("mass matches the GrandTour reference 64.49 kg", std::abs(mass - 64.49) < 0.01);
+  // the book's numbers come from the 64.49 kg configuration (ANYmal D + sensor payload); other models only print
+  check("an ANYmal-sized robot (40-80 kg)", mass > 40 && mass < 80, fmt("%.2f kg; the book uses 64.49 kg", mass));
   auto q = anymal_stand(model);
   Eigen::Vector3d com = pinocchio::centerOfMass(model, data, q);
   pinocchio::framesForwardKinematics(model, data, q);

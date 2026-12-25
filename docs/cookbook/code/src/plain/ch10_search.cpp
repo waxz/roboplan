@@ -1,6 +1,5 @@
 // Chapter 10: graph search on a grid. Dijkstra vs A* vs weighted A*: the same optimal cost for A* with an admissible
-// heuristic and far fewer expansions; weighted A* is bounded by w times the optimum. (The ir-sim planning cookbook
-// goes deeper.)
+// heuristic and far fewer expansions; weighted A* is bounded by w times the optimum.
 #include <mc/common.hpp>
 
 #include <queue>

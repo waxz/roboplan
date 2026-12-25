@@ -17,13 +17,13 @@
 ## Why sim-to-real is hard
 
 A policy trained in simulation is only as good as the simulator for the states it visits: actuator dynamics (delays,
-friction, torque-speed limits; the motor cookbook), contact (stiffness, friction, foot geometry), mass and inertia
+friction, torque-speed limits), contact (stiffness, friction, foot geometry), mass and inertia
 (print the compiled mass), sensing (noise, latency, state-estimation errors) and terrain. Remedies:
 
 | remedy | idea |
 |---|---|
 | domain randomisation | train over ranges of masses, friction, delays, so the real robot is one sample |
-| system identification | measure the real parameters and fit the simulator (actuator networks; PACE) |
+| system identification | measure the real parameters and fit the simulator (actuator networks, actuator parameter fits) |
 | teacher–student | a teacher with privileged information (terrain, contact) trains a student from onboard sensing |
 | adaptation | estimate latent dynamics online from history (RMA) |
 | real-world fine-tuning | small amounts of on-robot learning |
@@ -64,6 +64,5 @@ them in physics; differentiable simulation as a bridge between optimisation and 
 
 | idea | project code | result |
 |---|---|---|
-| RL locomotion | `go2_rl/` (Unitree Go2, RL with terrain and stair curricula) | training and evaluation there |
-| actuator identification for sim-to-real | `pace_repro/` (PACE), `real2sim/` | PACE reproduced; GrandTour real-to-sim in progress |
+| action-chunk tracking | roboplan example `example_action_chunk_tracking.py` | not run here |
 | domain randomisation | `ch22_learning.cpp` | small but consistent benefit; 0–5 ms delays showed none |

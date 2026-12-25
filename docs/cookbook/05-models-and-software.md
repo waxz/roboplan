@@ -11,9 +11,9 @@ can more. **SRDF** adds what a planner needs on top: joint *groups* ("arm"), nam
 
 Model problems a planner inherits:
 
-- **Mass.** Masses come from CAD and are often wrong or missing (fixed links merged away, cables omitted). The rule in
-  this project: **print the total mass of the compiled model**. The roboplan UR5 + gripper compiles to **20.99 kg**
-  (a UR5 arm is 18.4 kg); the project's ANYmal to 64.49 kg (chapter 19).
+- **Mass.** Masses come from CAD and are often wrong or missing (fixed links merged away, cables omitted). A rule worth
+  keeping: **print the total mass of the compiled model**. The roboplan UR5 + gripper compiles to **20.99 kg**
+  (a UR5 arm is 18.4 kg); the ANYmal model of chapter 19 to 64.49 kg.
 - **Limits.** The roboplan UR5 model limits all joints to ±3.14 rad, velocity 3.15–3.2 rad/s, effort 150 N m
   (shoulder, elbow) and 28 N m (wrist). Chapter 8 shows how these ±π limits trap IK.
 - **Collision geometry.** Meshes are exact but slow; primitives (spheres, capsules, boxes) are fast but approximate.
@@ -30,10 +30,10 @@ Model problems a planner inherits:
 | collision and distance | **Coal** (formerly HPP-FCL), FCL, Bullet | via roboplan's `Scene` |
 | planners | **roboplan** (RRT family, IK, TOPP-RA, Cartesian), OMPL, MoveIt 2, cuRobo, VAMP | 8, 11, 13, 14, 24 |
 | optimisation | qpOASES, OSQP, ProxQP, IPOPT, acados, Crocoddyl | 21 |
-| simulation | MuJoCo, Isaac Sim / Isaac Lab, Gazebo, ir-sim | 18, 22 |
+| simulation | MuJoCo, Isaac Sim / Isaac Lab, Gazebo | 18, 22 |
 | middleware | ROS 2 (MoveIt 2, Nav2, ros2_control) | text only |
 
-**roboplan** (this project's fork: [github.com/waxz/roboplan](https://github.com/waxz/roboplan)) is a C++20 library on
+**roboplan** ([github.com/open-planning/roboplan](https://github.com/open-planning/roboplan)) is a C++20 library on
 Pinocchio with nanobind bindings: `Scene` (model + collision + groups), `SimpleIk`, `Oink` (QP-based IK with barriers),
 `RRT` (RRT, RRT-Connect, RRT*, constrained CBiRRT2-style), `PathShortcutter`, `PathParameterizerTOPPRA` and a
 Cartesian planner. Its design rules: one set of core types, no plugin layers, no middleware. `pip install roboplan`
@@ -62,5 +62,5 @@ first; ROS adds transport, launch and tooling, not algorithms.
 | idea | project code | result |
 |---|---|---|
 | roboplan as the arm stack | `code/include/mc/ur5.hpp` builds its UR5 scene | used in chapters 5–15, 24 |
-| compiled-mass check | CLAUDE.md; `real2sim.robot_model` | done for UR5 and ANYmal |
+| compiled-mass check | chapters 5, 19 | done for UR5 and ANYmal |
 | sanitizer builds | `code/run_all.sh --sanitize` | all demos pass under ASan + UBSan |

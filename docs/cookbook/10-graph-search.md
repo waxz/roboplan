@@ -1,8 +1,6 @@
 # 10. Graph search
 
-*Level: beginner +. Needs: chapter 3. Code: [`src/plain/ch10_search.cpp`](code/src/plain/ch10_search.cpp).
-For mobile robots in depth (grids, inflation, lattices, multi-robot): the planning cookbook in
-`ir-sim/usage/28_mapf_eval/docs/cookbook/`.*
+*Level: beginner +. Needs: chapter 3. Code: [`src/plain/ch10_search.cpp`](code/src/plain/ch10_search.cpp).*
 
 ## From space to graph
 
@@ -42,11 +40,10 @@ On a 120 × 120 grid with 25 % random obstacles, corner to corner (demo):
 - **Search-based arm planning** (SBPL, motion-primitive lattices with informative heuristics from a lower-dimensional
   search) gives repeatable, bounded-suboptimal plans; repeatability matters in industry, where randomised plans
   surprise operators.
-- **Multi-robot search** (CBS, LaCAM, PIBT): the planning cookbook.
+- **Multi-robot search** (CBS, LaCAM, PIBT): coordinate many agents on a shared graph.
 
 ## Mirror
 
 | idea | project code | result |
 |---|---|---|
-| grid A*, inflation | ir-sim `usage/28_mapf_eval/cpp/` (irplan) | that book's chapters 4–5 |
 | global path for a local planner | chapter 18 demo (A* on a 0.1 m grid) | lets DWA succeed in 20/20 fields |

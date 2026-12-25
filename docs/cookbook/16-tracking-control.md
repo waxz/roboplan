@@ -41,8 +41,7 @@ Tracking a fast swing (1.5 s period), RMS error in the second cycle:
 - Torque-controlled arms (Franka, KUKA iiwa) and legged robots: torque or **impedance** commands
   $\tau = K(q_d - q) + D(\dot q_d - \dot q) + \tau_\text{ff}$: compliant contact, the planner's trajectory is a soft
   reference.
-- Legged robots in learning pipelines: joint position targets into a drive PD at fixed gains (chapter 22; the motor
-  cookbook's chapter 14 shows this is impedance control with a delay).
+- Legged robots in learning pipelines: joint position targets into a drive PD at fixed gains (chapter 22), which is impedance control with a delay.
 
 ## Cartesian impedance and operational space *(advanced)*
 
@@ -61,6 +60,5 @@ the faster the solver, the more planning moves into control.
 
 | idea | project code | result |
 |---|---|---|
-| PD + delay ≈ drive impedance | `../motor-cookbook/` ch. 14, 24 | measured there |
-| impedance on ANYmal | `real2sim/actuator.py` | in use |
+| PD with loop delay | chapter 4 demo | delay limits the stable stiffness |
 | computed torque | `ch16_tracking.cpp` | 35× better with an exact model, worse than PD + g with 20 % error |

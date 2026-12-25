@@ -10,7 +10,7 @@ code/
   plot_figures.py         figures from the CSV files the demos write into out/
   include/mc/common.hpp   checks, CSV, RNG, planar arm, 2D clearance, exact edge check (header-only)
   include/mc/ur5.hpp      roboplan's UR5 scene (+ optional shelf and pillar)
-  include/mc/anymal.hpp   ANYmal D GrandTour (Pinocchio, free-flyer), standing pose
+  include/mc/anymal.hpp   ANYmal D (Pinocchio, free-flyer), standing pose
   src/plain/              Eigen only: ch02 ch03 ch04 ch07 ch09 ch10 ch12 ch16 ch17 ch18 ch20 ch22 ch23
   src/pinocchio/          + Pinocchio (and qpOASES): ch19 ch21
   src/roboplan/           + roboplan: ch05 ch06 ch08 ch11 ch13 ch14 ch15 ch24
@@ -23,7 +23,8 @@ code/
   libraries and CMake configs of roboplan, Pinocchio, Coal, qpOASES, Eigen. `run_all.sh` defaults to
   `~/.venv-roboplan`; set `ROBOPLAN_PREFIX` otherwise. Binaries get an RPATH (not RUNPATH) to that prefix so that the
   wheel's own libraries find their dependencies.
-- ANYmal: `ANYMAL_URDF` (default: the PolicyIK GrandTour URDF used by `real2sim`); ch19/ch21 skip without it.
+- ANYmal: set `ANYMAL_URDF` to an ANYmal D URDF; ch19/ch21 skip without it. The book's numbers come from the
+  GrandTour configuration with its sensor payload (64.49 kg); other models print different numbers.
 - Figures: Python with numpy + matplotlib (`PLOT_PYTHON`, default the same venv).
 
 ## Sanitizers

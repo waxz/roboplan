@@ -1,7 +1,7 @@
 # 19. Legged robots: floating base, contacts, stability
 
 *Level: intermediate → advanced. Needs: chapters 7, 15. Code:
-[`src/pinocchio/ch19_legged_static.cpp`](code/src/pinocchio/ch19_legged_static.cpp) (ANYmal D GrandTour, 64.49 kg).*
+[`src/pinocchio/ch19_legged_static.cpp`](code/src/pinocchio/ch19_legged_static.cpp) (ANYmal D with sensor payload, 64.49 kg).*
 
 ## What is different about legs
 
@@ -16,7 +16,7 @@ forces to ask for.
 
 ## The robot
 
-The project's ANYmal D + Boxi model compiles to **64.49 kg**, nq = 19 (base position + quaternion + 12 joints), nv = 18.
+The ANYmal D model used here (GrandTour configuration, with the Boxi sensor payload) compiles to **64.49 kg**, nq = 19 (base position + quaternion + 12 joints), nv = 18.
 Standing pose (hip flexion ±0.6 rad, knee ∓1.2 rad): base 0.503 m high, CoM at (0.036, −0.003, 0.506) m, feet at
 x = ±0.516 m, y = ±0.318 m. Actuators: ANYdrive SEAs, 80 N m limit, 8.5 rad/s (URDF).
 
@@ -69,6 +69,5 @@ footholds.
 
 | idea | project code | result |
 |---|---|---|
-| ANYmal model and mass | `real2sim.robot_model.anymal_d_grandtour()`, `code/include/mc/anymal.hpp` | 64.49 kg in both |
-| contact forces from data | `real2sim/force_analysis.py`, `real2sim/balance.py` | used on GrandTour logs |
+| ANYmal model and mass | `code/include/mc/anymal.hpp` (Pinocchio, free-flyer; set `ANYMAL_URDF`) | 64.49 kg |
 | standing statics | `ch19_legged_static.cpp` | 50.2 N m knee; 3-foot stance needs a CoM shift |
