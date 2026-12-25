@@ -56,7 +56,7 @@ U-shaped obstacle (chapter 18), a footstep plan whose ZMP leaves the foot (chapt
 
 ## How to read this book
 
-Beginners: 1–5, 6–8, 10, 11, 14, 17, 18, 19. Each chapter's demo is a C++ program in [`code/`](code/) that prints
+Beginners: 1–5, 6–8, 10, 11, 14, 17, 18, 19. Each chapter's demo is a C++ program in [`code/`](code/README.md) that prints
 the chapter's numbers and checks its own claims. Advanced readers: the PhD-level sections are marked *(advanced)*;
 [chapter 26](26-research.md) lists open problems, [READING.md](READING.md) the papers.
 

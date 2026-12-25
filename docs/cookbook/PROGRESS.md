@@ -22,6 +22,14 @@
 | contact QP limits | friction μg until the rear-foot tip-over limit g d/h = 10.70 m/s² | 21 |
 | benchmark noise | 10-query rankings flip 32–57 %; p99 ≈ 10× median | 24 |
 
+## Benchmark report
+
+[benchmark/REPORT.md](benchmark/REPORT.md) (programs in `code/src/bench/`): at the default 0.05 rad step 4.9–6.3 % of
+RRT-Connect + shortcut paths collide (mostly edge/corner grazes, at any shelf thickness); 0.005 rad fixes 4/8 cm shelves
+at 7–9× time; 1–2 cm padding fixes all at no extra time. RRT-Connect 8.9 ms median / 187 ms p99 / 1 % timeouts, RRT
+27 ms / 7.3 % timeouts at 1 s; 5 queries solved by neither planner with any seed. TOPP-RA acceleration spikes: 3 of 91,514 samples, at full
+stops.
+
 ## Open
 
 1. **TOPP-RA acceleration field**: two samples per trajectory report 3.8–4.2× the acceleration limit while positions

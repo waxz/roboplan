@@ -21,7 +21,7 @@ plt.rcParams.update({"axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.col
 
 def load(name):
     path = os.path.join(OUT, name)
-    return np.genfromtxt(path, delimiter=",", names=True) if os.path.exists(path) else None
+    return np.genfromtxt(path, delimiter=",", names=True, dtype=None, encoding="utf-8") if os.path.exists(path) else None
 
 
 def save(fig, name):
@@ -70,3 +70,39 @@ if d is not None:
     ax.set_xlabel("path parameter s"); ax.set_ylabel("path speed ds/dt (1/s)")
     ax.legend(loc="lower center", ncol=2)
     save(fig, "topp.png")
+
+# ---------------------------------------------------------------- benchmark figures (../benchmark/REPORT.md)
+d = load("bench_tail.csv")
+if d is not None:
+    fig, ax = plt.subplots(figsize=(6, 3.2))
+    names = [str(n) for n in d["planner"]]
+    for planner, color in (("RRT", ORANGE), ("RRT-Connect", BLUE)):
+        sel = np.array([n == planner for n in names])
+        t = np.where(d["solved"][sel] > 0, d["ms"][sel], np.inf)
+        t = np.sort(t)
+        frac = np.arange(1, len(t) + 1) / len(t)
+        ok = np.isfinite(t)
+        ax.step(t[ok], frac[ok], where="post", color=color, label=planner)
+    ax.set_xscale("log")
+    ax.set_xlabel("planning time (ms, log)"); ax.set_ylabel("fraction of queries solved")
+    ax.legend(loc="lower right")
+    save(fig, "bench_tail_cdf.png")
+
+d = load("bench_edge_check.csv")
+if d is not None:
+    fig, ax = plt.subplots(figsize=(6.5, 3.2))
+    configs = [(0.05, 0), (0.02, 0), (0.01, 0), (0.005, 0), (0.05, 0.01), (0.05, 0.02)]
+    labels = ["0.05", "0.02", "0.01", "0.005", "0.05\n+1 cm", "0.05\n+2 cm"]
+    thick = sorted(set(d["thickness_m"]))
+    w = 0.26
+    shades = ["#84b9f3", "#257de0", "#0f4a96"]
+    for j, th in enumerate(thick):
+        vals = []
+        for step, pad in configs:
+            sel = (d["thickness_m"] == th) & (np.isclose(d["step_rad"], step)) & (np.isclose(d["pad_m"], pad)) & (d["solved"] > 0)
+            vals.append(100 * d["invalid"][sel].mean() if sel.any() else np.nan)
+        ax.bar(np.arange(len(configs)) + (j - 1) * w, vals, w - 0.03, color=shades[j], label=f"{100 * th:.0f} cm shelf")
+    ax.set_xticks(np.arange(len(configs)), labels)
+    ax.set_xlabel("edge check step (rad), last two with obstacle padding"); ax.set_ylabel("paths in collision (%)")
+    ax.legend(loc="upper right")
+    save(fig, "bench_edge_check.png")

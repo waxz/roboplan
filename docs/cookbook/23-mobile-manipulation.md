@@ -12,7 +12,7 @@ The demo: a planar base $(x, y, \theta)$ carrying a 2-link arm (0.5 + 0.4 m), re
 2-D task. Weighted damped least squares, $\Delta q = W^{-1}J^\top(JW^{-1}J^\top + \lambda I)^{-1}e$, with weight $w_b$ on
 the base:
 
-| base weight | base travel | arm travel | worst $|\sin q_2|$ (1 = well-conditioned) |
+| base weight | base travel | arm travel | worst $\lvert\sin q_2\rvert$ (1 = well-conditioned) |
 |---|---|---|---|
 | 0.1 (cheap base) | 2.40 m | 0.08 rad | 0.90 |
 | 100 (expensive base) | 2.29 m | 1.58 rad | **0.00** (arm stretched to its singularity) |

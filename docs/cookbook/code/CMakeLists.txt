@@ -90,6 +90,15 @@ if(roboplan_core_FOUND AND roboplan_rrt_FOUND)
                           roboplan_rrt::roboplan_rrt roboplan_simple_ik::roboplan_simple_ik
                           roboplan_toppra::roboplan_toppra roboplan_example_models::roboplan_example_models)
   endforeach()
+  # Benchmarks and reproductions (longer; built, not run by run_all.sh): see ../benchmark/REPORT.md
+  file(GLOB RP_BENCH CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/bench/*.cpp)
+  foreach(src ${RP_BENCH})
+    get_filename_component(name ${src} NAME_WE)
+    add_executable(${name} ${src})
+    target_link_libraries(${name} PRIVATE mc pinocchio::pinocchio roboplan::roboplan roboplan_rrt::roboplan_rrt
+                          roboplan_simple_ik::roboplan_simple_ik roboplan_toppra::roboplan_toppra
+                          roboplan_example_models::roboplan_example_models)
+  endforeach()
 else()
   message(WARNING "roboplan not found: skipping ${RP_DEMOS}")
 endif()

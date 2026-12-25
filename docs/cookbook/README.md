@@ -4,17 +4,21 @@ How robots plan their motion (arms, mobile bases and legged robots), with the ma
 programming behind it, from "what is configuration space?" to contact-implicit optimisation and learned locomotion.
 26 chapters, beginner to PhD level. Code in C++.
 
-> Written in [waxz/robot_world](https://github.com/waxz/robot_world) (`motion-cookbook/`) and copied here. Project
+> Written in [waxz/robot_world](https://github.com/waxz/robot_world) (`motion-cookbook/`) and copied here (`docs/cookbook/`,
+> published at [waxz.github.io/roboplan/cookbook/](https://waxz.github.io/roboplan/cookbook/)). Project
 > paths in the text (`real2sim/`, `pace_repro/`, `go2_rl/`, `../motor-cookbook/`, `slam-dev/`, `ir-sim/`) refer to that
 > repository. The demos link roboplan from its PyPI wheel (`pip install roboplan`), not from this source tree.
 
 **How it differs from a textbook**
-- **Everything runs.** Every number quoted from the book's own code is printed by a C++ program in [`code/`](code/),
+- **Everything runs.** Every number quoted from the book's own code is printed by a C++ program in [`code/`](code/README.md),
   and each program checks its own claims. `./code/run_all.sh` builds and runs all 23 demos;
   `./code/run_all.sh --sanitize` runs them under AddressSanitizer + UndefinedBehaviorSanitizer.
 - **Real libraries, real robots.** Arm chapters use [roboplan](https://github.com/waxz/roboplan) (C++ RRT family,
   IK, TOPP-RA, on Pinocchio and Coal) with its UR5 model; legged chapters use this project's ANYmal D GrandTour model
   (64.49 kg); mobile chapters link to the ir-sim planning cookbook for grids and multi-robot planning.
+- **A benchmark report.** [benchmark/REPORT.md](benchmark/REPORT.md): edge-check resolution vs thin obstacles
+  (5–6 % of paths collide at roboplan's default step; 1–2 cm padding fixes it at no cost), planning-time tails with
+  failures counted, and acceleration spikes in TOPP-RA output.
 - **Our own mistakes.** [Chapter 25](25-case-studies.md) collects 16 mistakes made writing the demos, several of them
   in widely used defaults (thin obstacles tunnelled at a 0.05 rad check step, obstacle pairs that block every
   configuration, IK trapped by ±π limits).
