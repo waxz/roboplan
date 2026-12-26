@@ -7,7 +7,8 @@ This is the documentation site of the [waxz/roboplan](https://github.com/waxz/ro
 ## On this site
 
 - **[The motion planning cookbook](cookbook/)**: robot motion planning for arms, mobile bases and legged robots,
-  with the math, mechanics, electronics and programming behind it, beginner to PhD level. 26 chapters; every number
+  with the math, mechanics, electronics and programming behind it, beginner to PhD level. 29 chapters, ending with complete pipelines for a low-cost arm (reBot B601-RS), a robot
+  dog (Unitree Go2) and a humanoid (Unitree G1); every number
   is printed and checked by a C++ demo built on roboplan ([code](https://github.com/waxz/roboplan/tree/main/docs/cookbook/code)).
 - **[Benchmark report: edge-check resolution, thin obstacles and planning-time tails in roboplan](cookbook/benchmark/REPORT.md)**:
   how often RRT-Connect + shortcutting return paths that collide with thin obstacles at different collision-check

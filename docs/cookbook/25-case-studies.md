@@ -75,3 +75,30 @@ median" with measured 9.8–11.0. *Lesson:* timing claims need margins and repea
 memory allocated in the uninstrumented library is freed with the instrumented build's function.
 *Lesson:* with prebuilt Eigen-based libraries, define `EIGEN_MALLOC_ALREADY_ALIGNED=1` under ASan; and time-budgeted
 claims cannot be enforced in a 10× slower sanitizer build (`check_timed`).
+
+**17. A convex hull that blocks the arm's own wrist.** *Symptom:* IK found no top-down grasp on the reBot arm; a pose
+taken from forward kinematics was "in collision" with itself. *Belief:* the pose is unreachable. *Test:* print the
+colliding pairs (`link3 <-> link5`), then compare 600 random configurations with the CAD meshes: link3–link5 touch in
+0 % with meshes, in 10.5 % with convex hulls. *Truth:* link5 swings through a fork in link3; the hull fills the fork.
+*Lesson:* when you simplify collision geometry, rebuild the self-collision matrix against the original meshes
+(`tools/rebot_hulls.py`, chapter 27). The same check found the fingers (0 % vs 94 %).
+
+**18. A foot left behind.** *Symptom:* leg IK on the Go2 failed by 87 mm mid-walk; the calf sat at its straight-knee
+stop. *Belief:* an IK bug. *Test:* print the failing sample: a rear foot 21 cm behind its hip. *Truth:* two planner
+errors. The reach test was a horizontal radius (and an IK test alone found a branch the tracking IK was not on), and
+the body advanced on a clock while that foot had found no stone ahead. *Lesson:* check reachability with the robot's
+kinematics over the whole time the foot stays down, and let the body follow the feet (`ch28_dog_stepping_stones.cpp`).
+
+**19. A point-mass plan that tips the humanoid.** *Symptom:* the LIPM's ZMP was 19 mm inside the feet, and the IK
+tracked the CoM to 0.25 mm, yet the G1's ankle needed 101 % of its torque. *Test:* compute the ZMP of the full model
+from its centroidal momentum, and confirm it with the inverse-dynamics centre of pressure (8 µm apart): 24 mm *outside*
+the foot. *Truth:* swing-leg and arm angular momentum plus a 17 mm CoM height change, all absent from the LIPM.
+*Lesson:* check a simplified-model plan on the full model; correct it (two-stage preview control: RMS ZMP error
+26 → 3.1 mm) before trusting it (`ch29_humanoid_walk.cpp`).
+
+**20. A vector built from two temporaries.** *Symptom:* the pick-and-place demo passed in Release and died at start-up
+under AddressSanitizer with `std::length_error: cannot create std::vector larger than max_size()`. *Belief:* an
+ASan/library ABI problem like case 16. *Truth:* `std::vector<int>(scene->getJointGroupInfo("arm")->q_indices.begin(),
+scene->getJointGroupInfo("arm")->q_indices.end())` takes `begin()` and `end()` from two different temporary copies;
+the Release build happened to read the right memory. *Lesson:* keep the object whose iterators you take; and run the
+sanitizer build on every new demo, since undefined behaviour can pass every functional check (`ch27_arm_pick_place.cpp`).

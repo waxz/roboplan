@@ -2,14 +2,14 @@
 
 How robots plan their motion (arms, mobile bases and legged robots), with the math, mechanics, electronics and
 programming behind it, from "what is configuration space?" to contact-implicit optimisation and learned locomotion.
-26 chapters, beginner to PhD level. Code in C++.
+29 chapters, beginner to PhD level. Code in C++.
 
 > Published at [waxz.github.io/roboplan/cookbook/](https://waxz.github.io/roboplan/cookbook/). The demos link roboplan
 > from its PyPI wheel (`pip install roboplan`), not from this source tree.
 
 **How it differs from a textbook**
 - **Everything runs.** Every number quoted from the book's own code is printed by a C++ program in [`code/`](code/README.md),
-  and each program checks its own claims. `./code/run_all.sh` builds and runs all 23 demos;
+  and each program checks its own claims. `./code/run_all.sh` builds and runs all 26 demos;
   `./code/run_all.sh --sanitize` runs them under AddressSanitizer + UndefinedBehaviorSanitizer.
 - **Real libraries, real robots.** Arm chapters use [roboplan](https://github.com/waxz/roboplan) (C++ RRT family,
   IK, TOPP-RA, on Pinocchio and Coal) with its UR5 model; legged chapters use an ANYmal D model (the GrandTour
@@ -17,7 +17,7 @@ programming behind it, from "what is configuration space?" to contact-implicit o
 - **A benchmark report.** [benchmark/REPORT.md](benchmark/REPORT.md): edge-check resolution vs thin obstacles
   (5–6 % of paths collide at roboplan's default step; 1–2 cm padding fixes it at no cost), planning-time tails with
   failures counted, and acceleration spikes in TOPP-RA output.
-- **Our own mistakes.** [Chapter 25](25-case-studies.md) collects 16 mistakes made writing the demos, several of them
+- **Our own mistakes.** [Chapter 25](25-case-studies.md) collects 20 mistakes made writing the demos, several of them
   in widely used defaults (thin obstacles tunnelled at a 0.05 rad check step, obstacle pairs that block every
   configuration, IK trapped by ±π limits).
 
@@ -68,24 +68,31 @@ open questions: [PROGRESS.md](PROGRESS.md). Papers: [READING.md](READING.md).
 | **VII** | **Systems and research** | | |
 | 23 | [Mobile manipulation and whole-body planning](23-mobile-manipulation.md) | advanced | `ch23_mobile_manip` |
 | 24 | [Benchmarking planners honestly](24-benchmarking.md) | all | `ch24_benchmark` |
-| 25 | [Case studies: what went wrong here](25-case-studies.md) (16 cases) | all | – |
+| 25 | [Case studies: what went wrong here](25-case-studies.md) (20 cases) | all | – |
 | 26 | [Research frontier and open problems](26-research.md) | PhD | – |
+| **VIII** | **Complete pipelines on real robots** | | |
+| 27 | [Robot arm: pick and place on the reBot B601-RS (vendor model)](27-arm-pick-and-place.md) | intermediate → advanced | `ch27_arm_pick_place` |
+| 28 | [Robot dog: stepping stones on the Unitree Go2](28-dog-stepping-stones.md) | intermediate → advanced | `ch28_dog_stepping_stones` |
+| 29 | [Humanoid: walking the Unitree G1 on its full model](29-humanoid-walking.md) | advanced → PhD | `ch29_humanoid_walk` |
 
 ## Reading paths
 
 | reader | chapters |
 |---|---|
 | beginner (first robotics course) | 1–8, 10, 11, 14, 17, 18 |
-| arm engineer | 5–9, 11–16, 24 |
+| arm engineer | 5–9, 11–16, 24, 27 |
 | mobile robot engineer | 3, 9, 10, 17, 18, 24 |
-| legged robot engineer | 4, 7, 15, 16, 19–22 |
+| legged robot engineer | 4, 7, 15, 16, 19–22, 28, 29 |
 | PhD student | the *(advanced)* sections, 12, 13, 20–22, 25, 26, READING.md |
 
 ## Running the code
 
 ```bash
 pip install roboplan            # brings the C++ libraries (roboplan, Pinocchio, Coal, qpOASES) with CMake configs
-cd code && ./run_all.sh         # Release build + all demos + figures
+pip install example-robot-data  # Go2 and G1 models (chapters 28, 29)
+cd code && ./tools/get_rebot.sh # reBot B601-RS model from Seeed's repository (chapter 27)
+./tools/get_gem.sh              # gym-electric-motor C++ core: the reBot's joint motors (chapter 27)
+./run_all.sh                    # Release build + all demos + figures
 ./run_all.sh --sanitize         # ASan + UBSan build in build-asan/
 ./run_all.sh ch11 ch14          # some demos only
 ```

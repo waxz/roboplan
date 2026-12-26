@@ -34,4 +34,7 @@ Check: `code/run_all.sh` (and `--sanitize`). State and open questions: [PROGRESS
 | 20 walking | none | `ch20` | demo only |
 | 22 learning | roboplan action-chunk example | `ch22` | demo only |
 | 23 mobile manipulation | roboplan examples (not run) | `ch23` | demo only |
+| 27 arm pipeline | reBot B601-RS vendor URDF, roboplan `attachObject`, gym-electric-motor C++ core (RobStride motors, FOC) | `ch27` | pick and place checked end to end, joints on their motors |
+| 28 quadruped on stones | example-robot-data Go2 | `ch28` | crawl planner; dynamic gaits not here |
+| 29 humanoid walking | example-robot-data G1 | `ch29` | open-loop plan; no feedback controller |
 | 24 benchmarking | roboplan `benchmarks/`; [benchmark/REPORT.md](benchmark/REPORT.md) | `ch24`, `src/bench/` | in use |

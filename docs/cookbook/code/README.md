@@ -11,9 +11,15 @@ code/
   include/mc/common.hpp   checks, CSV, RNG, planar arm, 2D clearance, exact edge check (header-only)
   include/mc/ur5.hpp      roboplan's UR5 scene (+ optional shelf and pillar)
   include/mc/anymal.hpp   ANYmal D (Pinocchio, free-flyer), standing pose
+  include/mc/rebot.hpp    reBot Arm B601-RS scene (vendor URDF, hull collision), pick-and-place world
+  include/mc/erd.hpp      example-robot-data models (Go2, G1), polygon margin, minimum-jerk blend
+  include/mc/preview.hpp  ZMP preview controller (chapter 20's algorithm, reusable)
+  tools/get_rebot.sh      fetch the reBot model (sparse clone) and build its collision model
+  tools/rebot_hulls.py    convex-hull collision meshes + self-collision matrix measured against the CAD meshes
+  tools/get_gem.sh        fetch the gym-electric-motor C++ core (pinned): joint motors for ch27, section 9
   src/plain/              Eigen only: ch02 ch03 ch04 ch07 ch09 ch10 ch12 ch16 ch17 ch18 ch20 ch22 ch23
-  src/pinocchio/          + Pinocchio (and qpOASES): ch19 ch21
-  src/roboplan/           + roboplan: ch05 ch06 ch08 ch11 ch13 ch14 ch15 ch24
+  src/pinocchio/          + Pinocchio (and qpOASES): ch19 ch21 ch28 ch29
+  src/roboplan/           + roboplan: ch05 ch06 ch08 ch11 ch13 ch14 ch15 ch24 ch27
 ```
 
 ## Dependencies
@@ -25,6 +31,12 @@ code/
   wheel's own libraries find their dependencies.
 - ANYmal: set `ANYMAL_URDF` to an ANYmal D URDF; ch19/ch21 skip without it. The book's numbers come from the
   GrandTour configuration with its sensor payload (64.49 kg); other models print different numbers.
+- Go2 and G1 (ch28, ch29): `pip install example-robot-data` into the same venv (`EXAMPLE_ROBOT_DATA` overrides the
+  robots folder); skipped without it.
+- reBot B601-RS (ch27): `./tools/get_rebot.sh` (git, Python with numpy, scipy and Pinocchio); `REBOT_URDF` overrides
+  the location; skipped without it.
+- gym-electric-motor C++ core (ch27 section 9, header-only): `./tools/get_gem.sh` (`GEM_CPP_DIR` overrides); the
+  section is skipped without it.
 - Figures: Python with numpy + matplotlib (`PLOT_PYTHON`, default the same venv).
 
 ## Sanitizers

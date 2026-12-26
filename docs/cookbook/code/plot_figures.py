@@ -106,3 +106,51 @@ if d is not None:
     ax.set_xlabel("edge check step (rad), last two with obstacle padding"); ax.set_ylabel("paths in collision (%)")
     ax.legend(loc="upper right")
     save(fig, "bench_edge_check.png")
+
+# chapter 28: Go2 footholds across the gap
+st, fs, wk = load("dog_stones.csv"), load("dog_steps.csv"), load("dog_walk.csv")
+if st is not None and fs is not None and wk is not None:
+    fig, ax = plt.subplots(figsize=(8, 2.8))
+    ax.axvspan(st["gap0"][0], st["gap1"][0], color="#f2f2f2", zorder=0)
+    ax.text(0.5 * (st["gap0"][0] + st["gap1"][0]), 0.27, "gap (no ground)", ha="center", color=MUTED, fontsize=9)
+    for s in st:
+        ax.add_patch(plt.Rectangle((s["x"] - s["half"], s["y"] - s["half"]), 2 * s["half"], 2 * s["half"],
+                                   facecolor="#d9d9d9", edgecolor=MUTED, linewidth=0.8, zorder=1))
+    names = ["FL", "FR", "RL", "RR"]
+    for leg, col, mk in [(0, BLUE, "o"), (1, ORANGE, "o"), (2, BLUE, "s"), (3, ORANGE, "s")]:
+        m = fs["leg"] == leg
+        ax.plot(fs["x"][m], fs["y"][m], mk, color=col, markersize=5, markerfacecolor="white" if leg >= 2 else col,
+                label=names[leg], zorder=3)
+    ax.plot(wk["com_x"], wk["com_y"], color=INK, linewidth=1.2, label="CoM", zorder=2)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x (m)")
+    ax.set_ylabel("y (m)")
+    ax.set_ylim(-0.3, 0.32)
+    ax.legend(ncol=5, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=9)
+    save(fig, "dog_stepping_stones.png")
+
+# chapter 29: G1 footsteps and the full-model ZMP before and after the two-stage correction
+hs, z1, z3 = load("humanoid_steps.csv"), load("humanoid_zmp_pass1.csv"), load("humanoid_zmp_pass3.csv")
+if hs is not None and z1 is not None and z3 is not None:
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10, 3.6), gridspec_kw={"width_ratios": [1.3, 1]})
+    ax.add_patch(plt.Rectangle((0.55, -0.40), 0.40, 0.52, facecolor="#d9d9d9", edgecolor=MUTED, linewidth=0.8))
+    for h in hs:
+        c, s_ = np.cos(h["th"]), np.sin(h["th"])
+        pts = np.array([[-0.05, -0.025], [0.12, -0.025], [0.12, 0.025], [-0.05, 0.025], [-0.05, -0.025]])
+        w = np.c_[h["x"] + c * pts[:, 0] - s_ * pts[:, 1], h["y"] + s_ * pts[:, 0] + c * pts[:, 1]]
+        ax.plot(w[:, 0], w[:, 1], color=BLUE if h["side"] > 0 else ORANGE, linewidth=1.2)
+    ax.plot(z1["mb_x"], z1["mb_y"], color=MUTED, linewidth=1, label="full-model ZMP, LIPM plan")
+    ax.plot(z3["mb_x"], z3["mb_y"], color=INK, linewidth=1.2, label="after 2 corrections")
+    ax.plot(1.6, 0.0, "x", color=INK)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x (m)")
+    ax.set_ylabel("y (m)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=9)
+    bx.plot(z1["t"], 1e3 * z1["margin_mb"], color=MUTED, linewidth=1, label="LIPM plan")
+    bx.plot(z3["t"], 1e3 * z3["margin_mb"], color=INK, linewidth=1.2, label="after 2 corrections")
+    bx.axhline(0, color=ORANGE, linewidth=1)
+    bx.text(z1["t"][-1], 2, "edge of the feet", ha="right", va="bottom", color=ORANGE, fontsize=9)
+    bx.set_xlabel("time (s)")
+    bx.set_ylabel("ZMP margin to the support polygon (mm)")
+    bx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=9)
+    save(fig, "humanoid_zmp.png")

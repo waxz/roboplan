@@ -52,7 +52,9 @@ find_package(qpOASES QUIET)
 add_library(mc INTERFACE)
 target_include_directories(mc INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(mc INTERFACE Eigen3::Eigen)
-target_compile_definitions(mc INTERFACE MC_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_definitions(mc INTERFACE MC_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
+                           # robot models of chapters 28-29 (pip install example-robot-data; EXAMPLE_ROBOT_DATA overrides)
+                           MC_ERD_DIR="${ROBOPLAN_PREFIX}/share/example-robot-data/robots")
 target_compile_options(mc INTERFACE -Wall -Wextra -Wno-unused-parameter -Wno-cpp)
 
 # Demos that need only Eigen
@@ -63,7 +65,7 @@ foreach(src ${PLAIN_DEMOS})
   target_link_libraries(${name} PRIVATE mc)
 endforeach()
 
-# Demos on Pinocchio only (rigid-body dynamics, legged robot)
+# Demos on Pinocchio only (rigid-body dynamics, legged robots: ANYmal, Go2, G1)
 file(GLOB PIN_DEMOS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/pinocchio/ch*.cpp)
 if(pinocchio_FOUND)
   foreach(src ${PIN_DEMOS})
@@ -80,6 +82,20 @@ else()
   message(WARNING "Pinocchio not found: skipping ${PIN_DEMOS}")
 endif()
 
+# gym-electric-motor's header-only C++ core (./tools/get_gem.sh): joint motors from datasheets, FOC, joint bench
+set(_gem_default "${CMAKE_CURRENT_SOURCE_DIR}/out/gem/cpp/include")
+if(DEFINED ENV{GEM_CPP_DIR})
+  set(_gem_default "$ENV{GEM_CPP_DIR}")
+endif()
+set(GEM_CPP_DIR "${_gem_default}" CACHE PATH "include folder of the gym-electric-motor C++ core")
+if(EXISTS "${GEM_CPP_DIR}/gem/identify.hpp")
+  message(STATUS "motion cookbook: gym-electric-motor C++ core at ${GEM_CPP_DIR}")
+  set(MC_HAVE_GEM ON)
+else()
+  message(STATUS "motion cookbook: gym-electric-motor C++ core not found (./tools/get_gem.sh); ch27 skips the motor part")
+  set(MC_HAVE_GEM OFF)
+endif()
+
 # Demos on roboplan (UR5 scene, RRT, IK, TOPP-RA)
 file(GLOB RP_DEMOS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/roboplan/ch*.cpp)
 if(roboplan_core_FOUND AND roboplan_rrt_FOUND)
@@ -89,6 +105,10 @@ if(roboplan_core_FOUND AND roboplan_rrt_FOUND)
     target_link_libraries(${name} PRIVATE mc pinocchio::pinocchio roboplan::roboplan
                           roboplan_rrt::roboplan_rrt roboplan_simple_ik::roboplan_simple_ik
                           roboplan_toppra::roboplan_toppra roboplan_example_models::roboplan_example_models)
+    if(MC_HAVE_GEM)
+      target_include_directories(${name} SYSTEM PRIVATE ${GEM_CPP_DIR})
+      target_compile_definitions(${name} PRIVATE MC_HAVE_GEM=1)
+    endif()
   endforeach()
   # Benchmarks and reproductions (longer; built, not run by run_all.sh): see ../benchmark/REPORT.md
   file(GLOB RP_BENCH CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/bench/*.cpp)
